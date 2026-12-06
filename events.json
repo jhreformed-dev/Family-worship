@@ -1,15 +1,45 @@
 {
   "weekly": [
-    { "title": "Lord's Day Worship", "when": "Sundays at 5:00 PM" },
-    { "title": "Fellowship Meal", "when": "After every service",
-      "note": "The church will provide the entree and drinks. Bring a side or dessert to share!" }
+    {
+      "title": "Lord's Day Worship",
+      "when": "Sundays at 5:00 PM"
+    },
+    {
+      "title": "Potluck Fellowship Meal",
+      "when": "After service, every Sunday in December",
+      "note": "The church will provide the entree and drinks. Bring a side or dessert to share!"
+    }
   ],
   "events": [
-    { "date": "2026-12-06", "time": "After service", "title": "Fellowship Meal",
-      "note": "The church will provide carnitas and beef tacos." },
-    { "date": "2026-12-13", "time": "After service", "title": "Fellowship Meal",
-      "note": "The church will provide Tortellini soup." },
-    { "date": "2027-02-02", "time": "9:00 AM", "title": "Providence Presbytery Stated Meeting",
-      "note": "Lord willing, we will become a Mission Church at this meeting. Please pray that the Lord will grow and establish Heritage." }
+    {
+      "date": "2026-12-06",
+      "time": "After service",
+      "title": "Potluck Fellowship Meal",
+      "note": "The church will provide carnitas and beef tacos."
+    },
+    {
+      "date": "2026-12-13",
+      "time": "After service",
+      "title": "Potluck Fellowship Meal",
+      "note": "The church will provide Tortellini soup."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "After service",
+      "title": "Potluck Fellowship Meal",
+      "note": "The church will provide chili."
+    },
+    {
+      "date": "2026-12-27",
+      "time": "After service",
+      "title": "Potluck Fellowship Meal",
+      "note": "The church will provide BBQ."
+    },
+    {
+      "date": "2027-02-02",
+      "time": "9:00 AM",
+      "title": "Providence Presbytery Stated Meeting",
+      "note": "Lord willing, we will become a Mission Church at this meeting. Please pray that the Lord will grow and establish Heritage."
+    }
   ]
 }
