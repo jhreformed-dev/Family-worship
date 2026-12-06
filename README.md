@@ -18,3 +18,7 @@ Copy the first entry in `weeks.json`, paste it above itself, and change every fi
 - GitHub: Settings > Pages > Deploy from branch `main`, folder `/ (root)`.
 - GitHub: Settings > Secrets and variables > Actions > New repository secret `ONESIGNAL_REST_API_KEY`.
 - OneSignal: Web app, Custom Code setup, site URL set to the GitHub Pages address.
+
+## Updating the app code
+
+When `app.js` changes, raise the number in `app.js?v=` in `index.html` so phones load the new code right away.
