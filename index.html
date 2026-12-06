@@ -6,6 +6,7 @@
 <title>Heritage PCA</title>
 <meta name="description" content="The weekly Family Worship Guide of Heritage Presbyterian Church, Brownsboro, Alabama.">
 <meta name="theme-color" content="#4B4B23">
+<script>try{var t=localStorage.getItem("hfw-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Heritage PCA">
@@ -19,8 +20,11 @@
 <style>
 /* Heritage brand: cream ground, olive ink and rules, gold hairlines, Cormorant Garamond.
    Night: dark olive ground with cream text and bright gold. */
-:root{--bg:#F5F0E3;--ink:#2A2A22;--ol:#4B4B23;--rule:#4B4B23;--gold:#D3AF37;--gray:#5C5C5C;--panel:#EDE6D2;--line:rgba(75,75,35,.35)}
-@media (prefers-color-scheme:dark){:root{--bg:#14140A;--ink:#EFE9D8;--ol:#E0BB4A;--rule:#6E6E3A;--gold:#E0BB4A;--gray:#B9B3A1;--panel:#22220F;--line:rgba(224,187,74,.35)}.lg-l{display:none}.lg-d{display:inline-block!important}}
+:root{color-scheme:light;--bg:#F5F0E3;--ink:#2A2A22;--ol:#4B4B23;--rule:#4B4B23;--gold:#D3AF37;--gray:#5C5C5C;--panel:#EDE6D2;--line:rgba(75,75,35,.35)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14140A;--ink:#EFE9D8;--ol:#E0BB4A;--rule:#6E6E3A;--gold:#E0BB4A;--gray:#B9B3A1;--panel:#22220F;--line:rgba(224,187,74,.35)}
+:root[data-theme=dark] .lg-l{display:none}
+:root[data-theme=dark] .lg-d{display:inline-block!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14140A;--ink:#EFE9D8;--ol:#E0BB4A;--rule:#6E6E3A;--gold:#E0BB4A;--gray:#B9B3A1;--panel:#22220F;--line:rgba(224,187,74,.35)}:root:not([data-theme=light]) .lg-l{display:none}:root:not([data-theme=light]) .lg-d{display:inline-block!important}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:500 19px/1.5 "Cormorant Garamond",Garamond,"Times New Roman",serif;overflow-x:hidden;border-top:7px solid var(--rule);padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);-webkit-text-size-adjust:100%}
@@ -28,6 +32,7 @@ body{background:var(--bg);color:var(--ink);font:500 19px/1.5 "Cormorant Garamond
 button,select{font:inherit;color:inherit}
 button{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+select:focus,select:focus-visible{outline:none}
 .lg-d{display:none}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -100,13 +105,19 @@ button{-webkit-tap-highlight-color:transparent}
 .foot img{height:30px;width:auto;margin:22px 0 4px}
 .foot .sdg{margin:0;font-weight:700;color:var(--ol);font-size:16px;letter-spacing:.12em}
 
+/* Appearance */
+.set{margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.seg button{min-height:40px;min-width:64px;padding:4px 14px;border:0;background:transparent;color:var(--ol);font-weight:700;font-size:17px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ol);color:var(--bg)}
+
 /* Tab bar */
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-top:2px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs button{min-height:62px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:16px;font-weight:700;color:var(--gray);cursor:pointer}
 .tabs svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .tabs button[aria-current=page]{color:var(--ol)}
-.tabs button[aria-current=page] span{box-shadow:0 2px 0 var(--gold)}
 
 /* Bulletin */
 .bl-t{margin:10px 0 0;text-align:center;font-style:italic;color:var(--ol);font-size:21px;font-weight:600;line-height:1.25}
@@ -121,7 +132,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .sg{font-weight:700;font-style:italic;color:var(--ol)}
 .no{font-weight:700;white-space:nowrap;margin-left:8px}
 .ttl{font-style:italic;color:var(--ol);font-weight:600}
-.tx{margin:6px 0 0 18px;padding-left:12px;border-left:2px solid var(--gold);font-style:italic;font-size:19px}
+.tx{margin:6px 0 0 30px;font-style:italic;font-size:19px}
 .qa{margin:6px 0 0 18px}
 .qa .q{margin:0;font-style:italic;font-size:19px}
 .qa .a{margin:2px 0 10px;font-weight:700;font-style:italic;font-size:19px}
@@ -139,13 +150,13 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 <header class="top">
   <img class="lg-l" src="olive.png" alt="Heritage Presbyterian Church shield">
   <img class="lg-d" src="cream.png" alt="Heritage Presbyterian Church shield">
-  <h1 id="title">Family Worship</h1>
+  <h1 id="title">Order of Worship</h1>
   <p class="ch">Heritage Presbyterian Church</p>
   <hr class="goldrule">
   <nav class="wk" aria-label="Choose a week">
     <button id="prev" type="button" aria-label="Previous week">&lsaquo;</button>
     <div class="sel">
-      <label for="week" id="navlabel">Week of</label>
+      <label for="week" id="navlabel">The Lord’s Day</label>
       <span class="pick"><select id="week"></select></span>
     </div>
     <button id="next" type="button" aria-label="Next week">&rsaquo;</button>
@@ -178,6 +189,15 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
   <button id="rem-btn" type="button"></button>
 </div>
 
+<div class="set">
+  <span>Appearance</span>
+  <div class="seg" role="group" aria-label="Appearance">
+    <button type="button" data-t="auto">Auto</button>
+    <button type="button" data-t="light">Light</button>
+    <button type="button" data-t="dark">Dark</button>
+  </div>
+</div>
+
 <footer class="foot">
   <p class="svc">The Lord's Day Service of Worship</p>
   <p class="addr">Sundays at 5:00 PM</p>
@@ -188,15 +208,15 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 
 </div>
 <nav class="tabs" aria-label="Sections">
-  <button type="button" data-v="w" aria-current="page">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7v-13C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>
-    <span>Family Worship</span>
-  </button>
-  <button type="button" data-v="b">
+  <button type="button" data-v="b" aria-current="page">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h8l3.5 3.5v13.5h-11.5z"/><path d="M14.5 3.5V7H18"/><path d="M9.5 11h5M9.5 14h5M9.5 17h3.5"/><path d="M12 7.5v2.5M10.8 8.6h2.4"/></svg>
     <span>Bulletin</span>
   </button>
+  <button type="button" data-v="w">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7v-13C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>
+    <span>Family Worship</span>
+  </button>
 </nav>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

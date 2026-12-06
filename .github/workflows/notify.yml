@@ -48,7 +48,7 @@ jobs:
             included_segments: ["Total Subscriptions"],
             headings: { en: "Family Worship" },
             contents: { en: $msg },
-            url: $site
+            url: ($site + "#family")
           }')
 
           # Strip stray spaces or line breaks from the pasted key. Older OneSignal keys use "Basic".

@@ -146,7 +146,7 @@
     else if (/^b\d{8}$/.test(h)) { view = "b"; idx.b = find("b", h); }
     else if (h === "bulletin") { view = "b"; idx.b = 0; }
     else if (h === "family") { view = "w"; idx.w = 0; }
-    else { view = new Date().getDay() === 0 && DATA.b.length ? "b" : "w"; }
+    else { view = DATA.b.length ? "b" : "w"; }
   };
 
   $("#prev").addEventListener("click", () => go(idx[view] + 1, true));
@@ -163,6 +163,16 @@
       shown[t.dataset.k] = true; paint();
     }
   });
+
+  /* ---------- Appearance ---------- */
+  const themeBtns = document.querySelectorAll(".seg button");
+  const applyTheme = t => {
+    if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); store.set("hfw-theme", t); }
+    else { document.documentElement.removeAttribute("data-theme"); store.set("hfw-theme", "auto"); t = "auto"; }
+    themeBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
+  };
+  themeBtns.forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.t)));
+  applyTheme(store.get("hfw-theme") || "auto");
 
   /* ---------- Install ---------- */
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
