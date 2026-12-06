@@ -1,9 +1,9 @@
 /* Heritage Family Worship: offline support.
    Pages and data load fresh when online and fall back to the saved copy offline.
    Images and fonts load from the saved copy. Raise VERSION when an image changes. */
-const VERSION = "hfw-v1";
+const VERSION = "hfw-v2";
 const SHELL = [
-  "./", "index.html", "app.js", "weeks.json", "config.json", "manifest.webmanifest",
+  "./", "index.html", "app.js", "weeks.json", "bulletins.json", "config.json", "manifest.webmanifest",
   "olive.png", "cream.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon.png"
 ];
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;

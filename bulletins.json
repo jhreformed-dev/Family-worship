@@ -1,0 +1,75 @@
+[
+  {
+    "id": "b20261206",
+    "date": "December 6, 2026",
+    "title": "The Lord's Day Evening Service of Worship",
+    "sections": [
+      {
+        "heading": "God Calls Us to Worship",
+        "items": [
+          { "stand": true, "label": "Call to Worship", "ref": "Psalm 117",
+            "text": "O praise the Lord, all ye nations: praise him, all ye people. For his merciful kindness is great toward us: and the truth of the Lord endureth for ever. Praise ye the Lord." },
+          { "stand": true, "song": "Joyful, Joyful, We Adore Thee", "number": "553" },
+          { "stand": true, "label": "Invocation" }
+        ]
+      },
+      {
+        "heading": "God Calls Us to Confession",
+        "items": [
+          { "label": "Reading of the Law", "ref": "Exodus 20:1–17" },
+          { "label": "Confession of Sin" },
+          { "label": "Assurance of Pardon", "ref": "Romans 8:1–4" },
+          { "label": "Confession of Faith", "ref": "Westminster Shorter Catechism",
+            "qa": [
+              { "q": "Q. 31. What is effectual calling?",
+                "a": "A. Effectual calling is the work of God’s Spirit, whereby convincing us of our sin and misery, enlightening our minds in the knowledge of Christ, and renewing our wills, he doth persuade and enable us to embrace Jesus Christ, freely offered to us in the gospel." },
+              { "q": "Q. 32. What benefits do they that are effectually called partake of in this life?",
+                "a": "A. They that are effectually called do in this life partake of justification, adoption, sanctification, and the several benefits which, in this life, do either accompany or flow from them." }
+            ] }
+        ]
+      },
+      {
+        "heading": "Congregational Prayer and Praise",
+        "items": [
+          { "stand": true, "song": "Congregational Song Requests" },
+          { "label": "Prayer Requests" },
+          { "label": "Pastoral Prayer" }
+        ]
+      },
+      {
+        "heading": "God Speaks to Us in His Word",
+        "items": [
+          { "label": "Old Testament Reading", "ref": "Genesis 3:1–7" },
+          { "label": "New Testament Reading", "ref": "1 Corinthians 4" },
+          { "label": "Sermon", "ref": "Pastor Jacob Hale", "title": "Why Dost Thou Glory?" }
+        ]
+      },
+      {
+        "heading": "God Commissions Us to Serve",
+        "items": [
+          { "stand": true, "label": "Charge and Benediction" },
+          { "stand": true, "song": "Doxology", "number": "1076",
+            "text": "Praise God from whom all blessings flow. Praise Him all creatures here below. Praise Him above ye heavenly host. Praise Father, Son, and Holy Ghost. Amen." }
+        ]
+      }
+    ],
+    "announcements": [
+      "Beginning in December, join us for weekly fellowship meals after service. The church will provide the entree and drinks. Bring a side or dessert to share! December 13th the church will provide Tortellini soup.",
+      "It is important and desirable that families worship together. Children are a heritage from the Lord. Wiggles, wandering, and noise are welcome here. A playroom is available for parents and children under four, and busy bags for older kids can be found in the lobby.",
+      "Update on status: Lord willing, we will become a Mission Church at the February meeting of Providence Presbytery. Please pray that the Lord will grow and establish Heritage.",
+      "There is a wooden offering box on the entry table for gifts to support our work. Checks must be made out to Westminster Presbyterian Church in order to be tax deductible. You may also give online and set up recurring giving through Westminster Presbyterian Church. Scan the QR code in the printed bulletin and make sure to change Tithes/Offerings to Heritage PCA!"
+    ],
+    "about": "Heritage Presbyterian Church is a budding church plant of the Presbyterian Church in America. As an outpost of the Kingdom of God in an area that needs Christ’s love, we will boldly proclaim the Scriptures, calling all to repentance and faith in Christ. We will uphold our Reformed forefathers’ legacy and the simple ordinary means of grace worship they have passed down to us. We will obey the voice of our King to go and make disciples of all nations by preaching the gospel, living obediently, and serving the needy. We will build a church where families are strengthened, men lead in holiness, women nurture with love, and children grow in the care and admonition of the Lord.",
+    "prayers": [
+      "Give thanks for the gift of the Holy Spirit.",
+      "Pray that God would strengthen and bless the daughters in our congregation.",
+      "Pray God’s rich blessing on the Hale family.",
+      "Pray that the Lord would bless Heritage with men raised up as deacons in time.",
+      "Pray that we would be fruitful and faithful in personal evangelism.",
+      "Pray for First Presbyterian (Russellville) and her work and worship.",
+      "Pray for Governor-elect Tommy Tuberville.",
+      "Pray that the Lord would destroy oppressors of widows, orphans, and the poor.",
+      "Pray for the needs of our congregation."
+    ]
+  }
+]

@@ -99,6 +99,38 @@ button{-webkit-tap-highlight-color:transparent}
 .foot a{color:var(--ol);text-decoration-color:var(--gold);text-underline-offset:3px}
 .foot img{height:30px;width:auto;margin:22px 0 4px}
 .foot .sdg{margin:0;font-weight:700;color:var(--ol);font-size:16px;letter-spacing:.12em}
+
+/* Tab bar */
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-top:2px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{min-height:62px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:16px;font-weight:700;color:var(--gray);cursor:pointer}
+.tabs svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.tabs button[aria-current=page]{color:var(--ol)}
+.tabs button[aria-current=page] span{box-shadow:0 2px 0 var(--gold)}
+
+/* Bulletin */
+.bl-t{margin:10px 0 0;text-align:center;font-style:italic;color:var(--ol);font-size:21px;font-weight:600;line-height:1.25}
+.bl-d{margin:2px 0 0;text-align:center;font-size:17px;color:var(--gray)}
+.legend{margin:6px 0 0;text-align:center;font-size:15px;color:var(--gray);font-style:italic}
+.it{margin:0 0 14px}
+.it .ln{margin:0;font-size:20px;line-height:1.35}
+.it .lab{font-weight:700}
+.it .ref{font-style:italic;color:var(--gray);font-size:18px;margin-left:8px}
+.dg{font-family:"Times New Roman",serif;font-weight:700;margin-right:6px;color:var(--ink)}
+.dg.s{color:var(--ol)}
+.sg{font-weight:700;font-style:italic;color:var(--ol)}
+.no{font-weight:700;white-space:nowrap;margin-left:8px}
+.ttl{font-style:italic;color:var(--ol);font-weight:600}
+.tx{margin:6px 0 0 18px;padding-left:12px;border-left:2px solid var(--gold);font-style:italic;font-size:19px}
+.qa{margin:6px 0 0 18px}
+.qa .q{margin:0;font-style:italic;font-size:19px}
+.qa .a{margin:2px 0 10px;font-weight:700;font-style:italic;font-size:19px}
+.thick{border:0;border-top:3px solid var(--rule);margin:30px 0 0}
+.ann{margin:0;padding-left:1.4em;font-size:19px}
+.ann li{margin:0 0 10px}
+.about{margin:0;font-size:19px}
+.pl{margin:0;padding-left:1.1em;font-size:19px}
+.pl li{margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -107,13 +139,13 @@ button{-webkit-tap-highlight-color:transparent}
 <header class="top">
   <img class="lg-l" src="olive.png" alt="Heritage Presbyterian Church shield">
   <img class="lg-d" src="cream.png" alt="Heritage Presbyterian Church shield">
-  <h1>Family Worship</h1>
+  <h1 id="title">Family Worship</h1>
   <p class="ch">Heritage Presbyterian Church</p>
   <hr class="goldrule">
   <nav class="wk" aria-label="Choose a week">
     <button id="prev" type="button" aria-label="Previous week">&lsaquo;</button>
     <div class="sel">
-      <label for="week">Week of</label>
+      <label for="week" id="navlabel">Week of</label>
       <span class="pick"><select id="week"></select></span>
     </div>
     <button id="next" type="button" aria-label="Next week">&rsaquo;</button>
@@ -139,7 +171,7 @@ button{-webkit-tap-highlight-color:transparent}
   </div>
 </section>
 
-<main id="guide" aria-live="polite"><p class="msg">Loading this week's guide…</p></main>
+<main id="guide" aria-live="polite"><p class="msg">Loading…</p></main>
 
 <div class="rem" id="rem" hidden>
   <span id="rem-text"></span>
@@ -155,6 +187,16 @@ button{-webkit-tap-highlight-color:transparent}
 </footer>
 
 </div>
+<nav class="tabs" aria-label="Sections">
+  <button type="button" data-v="w" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7v-13C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>
+    <span>Family Worship</span>
+  </button>
+  <button type="button" data-v="b">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h8l3.5 3.5v13.5h-11.5z"/><path d="M14.5 3.5V7H18"/><path d="M9.5 11h5M9.5 14h5M9.5 17h3.5"/><path d="M12 7.5v2.5M10.8 8.6h2.4"/></svg>
+    <span>Bulletin</span>
+  </button>
+</nav>
 <script src="app.js"></script>
 </body>
 </html>

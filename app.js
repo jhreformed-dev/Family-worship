@@ -1,5 +1,6 @@
-/* Heritage Family Worship app.
-   Weekly content lives in weeks.json (newest week first). Settings live in config.json. */
+/* Heritage PCA app.
+   Family Worship guides live in weeks.json and bulletins in bulletins.json, newest first.
+   Settings live in config.json. */
 (() => {
   const $ = s => document.querySelector(s);
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -9,9 +10,11 @@
   };
 
   const sel = $("#week"), guide = $("#guide");
-  let WEEKS = [], cur = 0, drill = store.get("hfw-drill") === "1", shown = {};
+  const DATA = { w: [], b: [] };
+  const idx = { w: 0, b: 0 };
+  let view = "w", drill = store.get("hfw-drill") === "1", shown = {};
 
-  /* ---------- The guide ---------- */
+  /* ---------- Family Worship ---------- */
   const catBlock = (key, name, c) => {
     const ans = (!drill || shown[key])
       ? `<p class="a"><span>A.</span> ${esc(c.answer)}</p>`
@@ -19,13 +22,12 @@
     return `<div class="cat"><p class="src">${name}</p><p class="q">Q. ${esc(c.number)}. ${esc(c.question)}</p>${ans}</div>`;
   };
 
-  const render = () => {
-    const w = WEEKS[cur];
+  const renderWorship = w => {
     const plural = w.read.includes(" and ") ? "passages" : "passage";
     const qs = (w.questions || []).length ? `<ol class="qs">${w.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ol>` : "";
     const s = [].concat(w.prayer.supplication || []);
     const sup = s.length > 1 ? `<ul>${s.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : esc(s[0] || "");
-    guide.innerHTML = `
+    return `
     <section class="sec"><h2><b>I.</b> Read</h2>
       <p class="ref">${esc(w.read)}</p>
       <p class="how">Read the ${plural} together from your Bible. Then talk about it.</p>
@@ -50,36 +52,115 @@
         <dt>Supplication</dt><dd>${sup}</dd>
       </dl>
     </section>`;
-    sel.value = String(cur);
-    $("#prev").disabled = cur >= WEEKS.length - 1;
-    $("#next").disabled = cur <= 0;
-    $("#now").textContent = cur === 0 ? "This week’s guide" : "An earlier week";
+  };
+
+  /* ---------- Bulletin ---------- */
+  const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+
+  const item = it => {
+    const dg = it.stand ? `<span class="dg${it.song ? " s" : ""}">&dagger;</span>` : "";
+    let line;
+    if (it.song) {
+      line = `${dg}<span class="sg">${esc(it.song)}</span>${it.number ? `<span class="no">No. ${esc(it.number)}</span>` : ""}`;
+    } else {
+      line = `${dg}<span class="lab">${esc(it.label)}</span>${it.ref ? `<span class="ref">${esc(it.ref)}</span>` : ""}`;
+      if (it.title) line += `<br><span class="ttl">“${esc(it.title)}”</span>`;
+    }
+    const text = it.text ? `<p class="tx">${esc(it.text)}</p>` : "";
+    const qa = (it.qa || []).length
+      ? `<div class="qa">${it.qa.map(x => `<p class="q">${esc(x.q)}</p><p class="a">${esc(x.a)}</p>`).join("")}</div>` : "";
+    return `<div class="it"><p class="ln">${line}</p>${text}${qa}</div>`;
+  };
+
+  const renderBulletin = b => {
+    const secs = b.sections.map((s, i) => `
+      ${i === 1 ? '<hr class="dots">' : ""}
+      <section class="sec"><h2><b>${ROMAN[i] || i + 1}.</b> ${esc(s.heading)}</h2>
+        ${s.items.map(item).join("")}
+      </section>`).join("");
+    const ann = (b.announcements || []).length
+      ? `<section class="sec"><h2>Announcements</h2><ol class="ann">${b.announcements.map(a => `<li>${esc(a)}</li>`).join("")}</ol></section>` : "";
+    const about = b.about
+      ? `<section class="sec"><h2>What Is Heritage Presbyterian Church</h2><p class="about">${esc(b.about)}</p></section>` : "";
+    const pr = (b.prayers || []).length
+      ? `<section class="sec"><h2>Prayers for the Week</h2><ul class="pl">${b.prayers.map(p => `<li>${esc(p)}</li>`).join("")}</ul></section>` : "";
+    return `
+      <p class="bl-t">${esc(b.title || "The Lord's Day Service of Worship")}</p>
+      <p class="legend">&dagger; The congregation stands.</p>
+      ${secs}
+      ${ann || about || pr ? '<hr class="thick">' : ""}
+      ${ann}${about}${pr}`;
+  };
+
+  /* ---------- Views ---------- */
+  const VIEWS = {
+    w: { title: "Family Worship", label: "Week of", hash: "family", render: renderWorship,
+         now: i => i === 0 ? "This week’s guide" : "An earlier week", empty: "This week's guide isn't posted yet." },
+    b: { title: "Order of Worship", label: "The Lord’s Day", hash: "bulletin", render: renderBulletin,
+         now: i => i === 0 ? "This Lord’s Day" : "An earlier Lord’s Day", empty: "This week's bulletin isn't posted yet." }
+  };
+
+  const paint = () => {
+    const V = VIEWS[view], list = DATA[view], i = idx[view];
+    $("#title").textContent = V.title;
+    $("#navlabel").textContent = V.label;
+    document.querySelectorAll(".tabs button").forEach(b => {
+      if (b.dataset.v === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    $(".wk").hidden = !list.length;
+    if (!list.length) { $("#now").textContent = ""; guide.innerHTML = `<p class="msg">${V.empty}</p>`; return; }
+    sel.innerHTML = list.map((x, n) => `<option value="${n}">${esc(x.date)}</option>`).join("");
+    sel.value = String(i);
+    $("#prev").disabled = i >= list.length - 1;
+    $("#next").disabled = i <= 0;
+    $("#now").textContent = V.now(i);
+    guide.innerHTML = V.render(list[i]);
+  };
+
+  const setHash = () => {
+    const list = DATA[view], i = idx[view];
+    const h = i === 0 || !list[i] ? VIEWS[view].hash : list[i].id;
+    try { history.replaceState(null, "", "#" + h); } catch (e) {}
   };
 
   const go = (i, push) => {
-    if (i < 0 || i >= WEEKS.length) return;
-    cur = i; shown = {};
+    if (i < 0 || i >= DATA[view].length) return;
+    idx[view] = i; shown = {};
     guide.classList.add("fade");
-    setTimeout(() => { render(); guide.classList.remove("fade"); }, 120);
-    if (push) {
-      const url = i === 0 ? location.pathname + location.search : "#" + WEEKS[i].id;
-      try { history.replaceState(null, "", url); } catch (e) {}
-    }
+    setTimeout(() => { paint(); guide.classList.remove("fade"); }, 120);
+    if (push) setHash();
   };
 
-  const fromHash = () => Math.max(0, WEEKS.findIndex(w => w.id === location.hash.slice(1)));
+  const switchTo = (v, push) => {
+    if (v === view) { window.scrollTo(0, 0); return; }
+    view = v; shown = {};
+    paint();
+    window.scrollTo(0, 0);
+    if (push) setHash();
+  };
 
-  $("#prev").addEventListener("click", () => go(cur + 1, true));
-  $("#next").addEventListener("click", () => go(cur - 1, true));
+  const route = () => {
+    const h = location.hash.slice(1);
+    const find = (v, id) => Math.max(0, DATA[v].findIndex(x => x.id === id));
+    if (/^w\d{8}$/.test(h)) { view = "w"; idx.w = find("w", h); }
+    else if (/^b\d{8}$/.test(h)) { view = "b"; idx.b = find("b", h); }
+    else if (h === "bulletin") { view = "b"; idx.b = 0; }
+    else if (h === "family") { view = "w"; idx.w = 0; }
+    else { view = new Date().getDay() === 0 && DATA.b.length ? "b" : "w"; }
+  };
+
+  $("#prev").addEventListener("click", () => go(idx[view] + 1, true));
+  $("#next").addEventListener("click", () => go(idx[view] - 1, true));
   sel.addEventListener("change", () => go(Number(sel.value), true));
-  window.addEventListener("hashchange", () => { const i = fromHash(); if (i !== cur) go(i, false); });
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => switchTo(b.dataset.v, true)));
+  window.addEventListener("hashchange", () => { route(); paint(); });
   guide.addEventListener("click", e => {
     const t = e.target.closest("button");
     if (!t) return;
     if (t.id === "drill") {
-      drill = !drill; shown = {}; store.set("hfw-drill", drill ? "1" : "0"); render(); $("#drill").focus();
+      drill = !drill; shown = {}; store.set("hfw-drill", drill ? "1" : "0"); paint(); $("#drill").focus();
     } else if (t.dataset.k) {
-      shown[t.dataset.k] = true; render();
+      shown[t.dataset.k] = true; paint();
     }
   });
 
@@ -175,14 +256,14 @@
   };
 
   (async () => {
-    try {
-      WEEKS = await getJSON("weeks.json");
-      if (!Array.isArray(WEEKS) || !WEEKS.length) throw new Error("no weeks");
-      sel.innerHTML = WEEKS.map((w, i) => `<option value="${i}">${esc(w.date)}</option>`).join("");
-      cur = fromHash();
-      render();
-    } catch (e) {
-      guide.innerHTML = `<p class="msg">The guide didn't load. Check your connection and open the app again.</p>`;
+    const [w, b] = await Promise.allSettled([getJSON("weeks.json"), getJSON("bulletins.json")]);
+    DATA.w = w.status === "fulfilled" && Array.isArray(w.value) ? w.value : [];
+    DATA.b = b.status === "fulfilled" && Array.isArray(b.value) ? b.value : [];
+    if (!DATA.w.length && !DATA.b.length) {
+      guide.innerHTML = `<p class="msg">Nothing loaded. Check your connection and open the app again.</p>`;
+    } else {
+      route();
+      paint();
     }
     try {
       const cfg = await getJSON("config.json");
