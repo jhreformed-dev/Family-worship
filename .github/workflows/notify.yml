@@ -45,7 +45,7 @@ jobs:
           BODY=$(jq -n --arg app "$APP_ID" --arg site "$SITE" --arg msg "The guide for the week of $SHORT is ready. Gather your household." '{
             app_id: $app,
             target_channel: "push",
-            included_segments: ["Subscribed Users"],
+            included_segments: ["Total Subscriptions"],
             headings: { en: "Family Worship" },
             contents: { en: $msg },
             url: $site
