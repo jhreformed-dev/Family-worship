@@ -7,49 +7,99 @@
       {
         "heading": "God Calls Us to Worship",
         "items": [
-          { "stand": true, "label": "Call to Worship", "ref": "Psalm 117",
-            "text": "O praise the Lord, all ye nations: praise him, all ye people. For his merciful kindness is great toward us: and the truth of the Lord endureth for ever. Praise ye the Lord." },
-          { "stand": true, "song": "Joyful, Joyful, We Adore Thee", "number": "553" },
-          { "stand": true, "label": "Invocation" }
+          {
+            "stand": true,
+            "label": "Call to Worship",
+            "ref": "Psalm 117",
+            "text": "O praise the Lord, all ye nations: praise him, all ye people. For his merciful kindness is great toward us: and the truth of the Lord endureth for ever. Praise ye the Lord."
+          },
+          {
+            "stand": true,
+            "song": "Joyful, Joyful, We Adore Thee",
+            "number": "553"
+          },
+          {
+            "stand": true,
+            "label": "Invocation"
+          }
         ]
       },
       {
         "heading": "God Calls Us to Confession",
         "items": [
-          { "label": "Reading of the Law", "ref": "Exodus 20:1–17" },
-          { "label": "Confession of Sin" },
-          { "label": "Assurance of Pardon", "ref": "Romans 8:1–4" },
-          { "label": "Confession of Faith", "ref": "Westminster Shorter Catechism",
+          {
+            "label": "Reading of the Law",
+            "ref": "Exodus 20:1–17"
+          },
+          {
+            "label": "Confession of Sin"
+          },
+          {
+            "label": "Assurance of Pardon",
+            "ref": "Romans 8:1–4"
+          },
+          {
+            "label": "Confession of Faith",
+            "ref": "Westminster Shorter Catechism",
             "qa": [
-              { "q": "Q. 31. What is effectual calling?",
-                "a": "A. Effectual calling is the work of God’s Spirit, whereby convincing us of our sin and misery, enlightening our minds in the knowledge of Christ, and renewing our wills, he doth persuade and enable us to embrace Jesus Christ, freely offered to us in the gospel." },
-              { "q": "Q. 32. What benefits do they that are effectually called partake of in this life?",
-                "a": "A. They that are effectually called do in this life partake of justification, adoption, sanctification, and the several benefits which, in this life, do either accompany or flow from them." }
-            ] }
+              {
+                "q": "Q. 31. What is effectual calling?",
+                "a": "A. Effectual calling is the work of God’s Spirit, whereby convincing us of our sin and misery, enlightening our minds in the knowledge of Christ, and renewing our wills, he doth persuade and enable us to embrace Jesus Christ, freely offered to us in the gospel."
+              },
+              {
+                "q": "Q. 32. What benefits do they that are effectually called partake of in this life?",
+                "a": "A. They that are effectually called do in this life partake of justification, adoption, sanctification, and the several benefits which, in this life, do either accompany or flow from them."
+              }
+            ]
+          }
         ]
       },
       {
         "heading": "Congregational Prayer and Praise",
         "items": [
-          { "stand": true, "song": "Congregational Song Requests" },
-          { "label": "Prayer Requests" },
-          { "label": "Pastoral Prayer" }
+          {
+            "stand": true,
+            "song": "Congregational Song Requests"
+          },
+          {
+            "label": "Prayer Requests"
+          },
+          {
+            "label": "Pastoral Prayer"
+          }
         ]
       },
       {
         "heading": "God Speaks to Us in His Word",
         "items": [
-          { "label": "Old Testament Reading", "ref": "Genesis 3:1–7" },
-          { "label": "New Testament Reading", "ref": "1 Corinthians 4" },
-          { "label": "Sermon", "ref": "Pastor Jacob Hale", "title": "Why Dost Thou Glory?" }
+          {
+            "label": "Old Testament Reading",
+            "ref": "Genesis 3:1–7"
+          },
+          {
+            "label": "New Testament Reading",
+            "ref": "1 Corinthians 4"
+          },
+          {
+            "label": "Sermon",
+            "ref": "Pastor Jacob Hale",
+            "title": "Why Dost Thou Glory?"
+          }
         ]
       },
       {
         "heading": "God Commissions Us to Serve",
         "items": [
-          { "stand": true, "label": "Charge and Benediction" },
-          { "stand": true, "song": "Doxology", "number": "1076",
-            "text": "Praise God from whom all blessings flow. Praise Him all creatures here below. Praise Him above ye heavenly host. Praise Father, Son, and Holy Ghost. Amen." }
+          {
+            "stand": true,
+            "label": "Charge and Benediction"
+          },
+          {
+            "stand": true,
+            "song": "Doxology",
+            "number": "1076",
+            "text": "Praise God from whom all blessings flow. Praise Him all creatures here below. Praise Him above ye heavenly host. Praise Father, Son, and Holy Ghost. Amen."
+          }
         ]
       }
     ],
@@ -63,7 +113,7 @@
     "prayers": [
       "Give thanks for the gift of the Holy Spirit.",
       "Pray that God would strengthen and bless the daughters in our congregation.",
-      "Pray God’s rich blessing on the Hale family.",
+      "Pray God’s rich blessing on the family of the week.",
       "Pray that the Lord would bless Heritage with men raised up as deacons in time.",
       "Pray that we would be fruitful and faithful in personal evangelism.",
       "Pray for First Presbyterian (Russellville) and her work and worship.",
