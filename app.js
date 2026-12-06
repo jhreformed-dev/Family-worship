@@ -22,18 +22,21 @@
 
   const sheet = $("#sheet");
   let lastFocus = null;
-  const openSheet = (no, title) => {
-    const s = DATA.songs[no];
-    $("#sheet-title").textContent = s ? s.title : title;
-    $("#sheet-no").textContent = "No. " + no;
-    $("#sheet-body").innerHTML = s
-      ? `<ol class="vs${s.verses.length === 1 ? " one" : ""}">${s.verses.map(v => `<li>${esc(v)}</li>`).join("")}</ol>${s.credit ? `<p class="cred">${esc(s.credit)}</p>` : ""}`
-      : `<p class="nowords">The words for this one aren't in the app yet. Sing from <i>A Treasury of Psalms and Hymns</i>, No. ${esc(no)}.</p>`;
-    lastFocus = document.activeElement;
+  const showSheet = (title, sub, bodyHTML) => {
+    $("#sheet-title").textContent = title;
+    $("#sheet-no").textContent = sub;
+    $("#sheet-body").innerHTML = bodyHTML;
+    if (sheet.hidden) lastFocus = document.activeElement;
     sheet.hidden = false;
     document.body.style.overflow = "hidden";
     $("#sheet-body").scrollTop = 0;
     sheet.querySelector(".x").focus();
+  };
+  const openSheet = (no, title) => {
+    const s = DATA.songs[no];
+    showSheet(s ? s.title : title, "No. " + no, s
+      ? `<ol class="vs${s.verses.length === 1 ? " one" : ""}">${s.verses.map(v => `<li>${esc(v)}</li>`).join("")}</ol>${s.credit ? `<p class="cred">${esc(s.credit)}</p>` : ""}`
+      : `<p class="nowords">The words for this one aren't in the app yet. Sing from <i>A Treasury of Psalms and Hymns</i>, No. ${esc(no)}.</p>`);
   };
   const closeSheet = () => {
     if (sheet.hidden) return;
@@ -43,6 +46,58 @@
   };
   sheet.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeSheet(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+  /* ---------- Scripture (KJV) ---------- */
+  const BOOKS = ["Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth", "1 Samuel", "2 Samuel", "1 Kings", "2 Kings", "1 Chronicles", "2 Chronicles", "Ezra", "Nehemiah", "Esther", "Job", "Psalms", "Proverbs", "Ecclesiastes", "Song of Solomon", "Isaiah", "Jeremiah", "Lamentations", "Ezekiel", "Daniel", "Hosea", "Joel", "Amos", "Obadiah", "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah", "Haggai", "Zechariah", "Malachi", "Matthew", "Mark", "Luke", "John", "Acts", "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter", "1 John", "2 John", "3 John", "Jude", "Revelation"];
+  const ALIAS = { "psalm": "Psalms", "song of songs": "Song of Solomon", "revelations": "Revelation" };
+  const bookNo = name => {
+    const n = name.trim().replace(/\s+/g, " ").toLowerCase();
+    const real = ALIAS[n] || BOOKS.find(b => b.toLowerCase() === n);
+    return real ? BOOKS.indexOf(real) + 1 : 0;
+  };
+  const RE = /^((?:[1-3]\s)?[A-Za-z][A-Za-z ]*?)\s+(\d+)(?::(\d+))?(?:\s*[–—-]\s*(?:(\d+):)?(\d+))?$/;
+  const parseOne = str => {
+    const m = RE.exec(str.trim());
+    if (!m) return null;
+    const no = bookNo(m[1]);
+    if (!no) return null;
+    const c1 = +m[2], v1 = m[3] ? +m[3] : 0;
+    let c2, v2;
+    if (!m[5]) { c2 = c1; v2 = v1; }
+    else if (!v1) { c2 = +m[5]; v2 = 0; }
+    else { c2 = m[4] ? +m[4] : c1; v2 = +m[5]; }
+    return { no, book: BOOKS[no - 1], c1, v1, c2, v2, label: str.trim() };
+  };
+  const BOOKICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7v-13C17 4.5 14 5 12 6.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  const refBtns = text => esc(text).split(/(\s+and\s+|;\s*)/).map(part =>
+    parseOne(part.replace(/&amp;/g, "&")) ? `<button type="button" class="rf-b" data-ref="${part}" aria-haspopup="dialog">${part}${BOOKICON}</button>` : part
+  ).join("");
+
+  const kjvCache = {};
+  const kjvBook = no => kjvCache[no] || (kjvCache[no] = fetch(`kjv/${String(no).padStart(2, "0")}.json`).then(r => {
+    if (!r.ok) throw new Error("kjv"); return r.json();
+  }).catch(e => { delete kjvCache[no]; throw e; }));
+
+  const openScripture = async ref => {
+    const p = parseOne(ref);
+    if (!p) return;
+    showSheet(p.label, "King James Version", `<p class="nowords">Loading…</p>`);
+    try {
+      const chs = await kjvBook(p.no);
+      const out = [];
+      for (let c = p.c1; c <= p.c2 && c <= chs.length; c++) {
+        const vs = chs[c - 1];
+        const from = c === p.c1 && p.v1 ? p.v1 : 1;
+        const to = c === p.c2 && p.v2 ? Math.min(p.v2, vs.length) : vs.length;
+        let html = p.c2 > p.c1 ? `<span class="chn">${p.book === "Psalms" ? "Psalm" : "Chapter"} ${c}</span> ` : "";
+        for (let v = from; v <= to; v++) html += `<sup>${v}</sup>${esc(vs[v - 1])} `;
+        out.push(`<p>${html.trim()}</p>`);
+      }
+      if ($("#sheet-title").textContent === p.label) $("#sheet-body").innerHTML = `<div class="psg">${out.join("")}</div>`;
+    } catch (e) {
+      $("#sheet-body").innerHTML = `<p class="nowords">This passage needs an internet connection the first time it's opened.</p>`;
+    }
+  };
 
   /* ---------- Family Worship ---------- */
   const catBlock = (key, name, c) => {
@@ -59,7 +114,7 @@
     const sup = s.length > 1 ? `<ul>${s.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : esc(s[0] || "");
     return `
     <section class="sec"><h2><b>I.</b> Read</h2>
-      <p class="ref">${esc(w.read)}</p>
+      <p class="ref">${refBtns(w.read)}</p>
       <p class="how">Read the ${plural} together from your Bible. Then talk about it.</p>
       ${qs}
     </section>
@@ -91,9 +146,9 @@
     const dg = it.stand ? `<span class="dg${it.song ? " s" : ""}">&dagger;</span>` : "";
     let line;
     if (it.song) {
-      line = `${dg}${songBtn(it.song, it.number, "sg")}${it.number ? `<span class="no">No. ${esc(it.number)}</span>` : ""}`;
+      line = `${dg}${it.text ? `<span class="sg">${esc(it.song)}</span>` : songBtn(it.song, it.number, "sg")}${it.number ? `<span class="no">No. ${esc(it.number)}</span>` : ""}`;
     } else {
-      line = `${dg}<span class="lab">${esc(it.label)}</span>${it.ref ? `<span class="ref">${esc(it.ref)}</span>` : ""}`;
+      line = `${dg}<span class="lab">${esc(it.label)}</span>${it.ref ? `<span class="ref">${it.text ? esc(it.ref) : refBtns(it.ref)}</span>` : ""}`;
       if (it.title) line += `<br><span class="ttl">“${esc(it.title)}”</span>`;
     }
     const text = it.text ? `<p class="tx">${esc(it.text)}</p>` : "";
@@ -216,6 +271,7 @@
     const t = e.target.closest("button");
     if (!t) return;
     if (t.dataset.no) { openSheet(t.dataset.no, t.dataset.title || ""); return; }
+    if (t.dataset.ref) { openScripture(t.dataset.ref); return; }
     if (t.id === "drill") {
       drill = !drill; shown = {}; store.set("hfw-drill", drill ? "1" : "0"); paint(); $("#drill").focus();
     } else if (t.dataset.k) {
