@@ -1,0 +1,57 @@
+# Sends families a notification when a new week is added to the top of weeks.json.
+# Needs the repository secret ONESIGNAL_REST_API_KEY and oneSignalAppId in config.json.
+# Run it by hand from the Actions tab to resend the current week.
+name: Notify families
+
+on:
+  push:
+    branches: [main]
+    paths: [weeks.json]
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Send this week's notification
+        env:
+          REST_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          APP_ID=$(jq -r '.oneSignalAppId // ""' config.json)
+          SITE=$(jq -r '.siteUrl // ""' config.json)
+          [ -n "$SITE" ] || SITE="https://${OWNER,,}.github.io/${REPO}/"
+          NEW=$(jq -r '.[0].id' weeks.json)
+          OLD=$(git show HEAD^:weeks.json 2>/dev/null | jq -r '.[0].id' 2>/dev/null || true)
+
+          if [ "$MANUAL" != "true" ] && [ "$NEW" = "$OLD" ]; then
+            echo "No new week at the top of weeks.json. Nothing sent."; exit 0
+          fi
+          if [ -z "$REST_KEY" ] || [ -z "$APP_ID" ]; then
+            echo "OneSignal is not set up yet. Nothing sent."; exit 0
+          fi
+
+          # Give GitHub Pages time to publish the new week before families tap the notification.
+          [ "$MANUAL" = "true" ] || sleep 120
+
+          DATE=$(jq -r '.[0].date' weeks.json)
+          SHORT=$(echo "$DATE" | sed -E 's/, [0-9]{4}$//')
+          BODY=$(jq -n --arg app "$APP_ID" --arg site "$SITE" --arg msg "The guide for the week of $SHORT is ready. Gather your household." '{
+            app_id: $app,
+            target_channel: "push",
+            included_segments: ["Subscribed Users"],
+            headings: { en: "Family Worship" },
+            contents: { en: $msg },
+            url: $site
+          }')
+
+          curl -sS --fail-with-body -X POST https://api.onesignal.com/notifications \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Key $REST_KEY" \
+            -d "$BODY"
