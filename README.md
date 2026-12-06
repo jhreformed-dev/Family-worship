@@ -1,4 +1,4 @@
-# Heritage Family Worship
+# Heritage PCA
 
 The weekly Family Worship Guide of Heritage Presbyterian Church, as an app families install on their phones.
 

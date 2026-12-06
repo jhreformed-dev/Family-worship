@@ -94,7 +94,7 @@
     $("#install").hidden = false;
   };
   if (isIOS && !standalone) {
-    showInstall("In Safari, tap Share, then Add to Home Screen. Open Family Worship from your Home Screen to turn on weekly reminders.");
+    showInstall("In Safari, tap Share, then Add to Home Screen. Open Heritage PCA from your Home Screen to turn on weekly reminders.");
   }
   window.addEventListener("beforeinstallprompt", e => {
     e.preventDefault();
