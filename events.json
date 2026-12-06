@@ -1,39 +1,28 @@
 {
-  "weekly": [
-    {
-      "title": "Lord's Day Worship",
-      "when": "Sundays at 5:00 PM"
-    },
-    {
-      "title": "Potluck Fellowship Meal",
-      "when": "After service, every Sunday in December",
-      "note": "The church will provide the entree and drinks. Bring a side or dessert to share!"
-    }
-  ],
   "events": [
     {
       "date": "2026-12-06",
       "time": "After service",
       "title": "Potluck Fellowship Meal",
-      "note": "The church will provide carnitas and beef tacos."
+      "note": "The church will provide carnitas and beef tacos. Bring a side or dessert to share!"
     },
     {
       "date": "2026-12-13",
       "time": "After service",
       "title": "Potluck Fellowship Meal",
-      "note": "The church will provide Tortellini soup."
+      "note": "The church will provide Tortellini soup. Bring a side or dessert to share!"
     },
     {
       "date": "2026-12-20",
       "time": "After service",
       "title": "Potluck Fellowship Meal",
-      "note": "The church will provide chili."
+      "note": "The church will provide chili. Bring a side or dessert to share!"
     },
     {
       "date": "2026-12-27",
       "time": "After service",
       "title": "Potluck Fellowship Meal",
-      "note": "The church will provide BBQ."
+      "note": "The church will provide BBQ. Bring a side or dessert to share!"
     },
     {
       "date": "2027-02-02",

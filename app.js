@@ -10,7 +10,7 @@
   };
 
   const sel = $("#week"), guide = $("#guide");
-  const DATA = { w: [], b: [], songs: {}, ev: { weekly: [], events: [] } };
+  const DATA = { w: [], b: [], songs: {}, ev: { events: [] } };
   const idx = { w: 0, b: 0 };
   let view = "w", drill = store.get("hfw-drill") === "1", shown = {};
 
@@ -192,8 +192,7 @@
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const renderEvents = () => {
-    const { weekly = [], events = [] } = DATA.ev;
-    $("#ev-weekly").innerHTML = weekly.map(x => `<div class="wkly"><h4>${esc(x.title)}</h4>${x.when ? `<p class="tm">${esc(x.when)}</p>` : ""}${x.note ? `<p class="nt">${esc(x.note)}</p>` : ""}</div>`).join("");
+    const { events = [] } = DATA.ev;
     const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const up = events.map(x => {
       const [y, m, d] = String(x.date).split("-").map(Number);
