@@ -10,9 +10,39 @@
   };
 
   const sel = $("#week"), guide = $("#guide");
-  const DATA = { w: [], b: [] };
+  const DATA = { w: [], b: [], songs: {} };
   const idx = { w: 0, b: 0 };
   let view = "w", drill = store.get("hfw-drill") === "1", shown = {};
+
+  /* ---------- Song words ---------- */
+  const NOTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v12.5a3 3 0 1 1-2-2.83V7.1l-8 1.67z"/></svg>';
+  const songBtn = (title, no, cls) => no
+    ? `<button type="button" class="sg-b${cls ? " " + cls : ""}" data-no="${esc(no)}" data-title="${esc(title)}" aria-haspopup="dialog">${esc(title)}${NOTE}</button>`
+    : `<span class="${cls || ""}">${esc(title)}</span>`;
+
+  const sheet = $("#sheet");
+  let lastFocus = null;
+  const openSheet = (no, title) => {
+    const s = DATA.songs[no];
+    $("#sheet-title").textContent = s ? s.title : title;
+    $("#sheet-no").textContent = "No. " + no;
+    $("#sheet-body").innerHTML = s
+      ? `<ol class="vs${s.verses.length === 1 ? " one" : ""}">${s.verses.map(v => `<li>${esc(v)}</li>`).join("")}</ol>${s.credit ? `<p class="cred">${esc(s.credit)}</p>` : ""}`
+      : `<p class="nowords">The words for this one aren't in the app yet. Sing from <i>A Treasury of Psalms and Hymns</i>, No. ${esc(no)}.</p>`;
+    lastFocus = document.activeElement;
+    sheet.hidden = false;
+    document.body.style.overflow = "hidden";
+    $("#sheet-body").scrollTop = 0;
+    sheet.querySelector(".x").focus();
+  };
+  const closeSheet = () => {
+    if (sheet.hidden) return;
+    sheet.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus) try { lastFocus.focus(); } catch (e) {}
+  };
+  sheet.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeSheet(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
   /* ---------- Family Worship ---------- */
   const catBlock = (key, name, c) => {
@@ -42,7 +72,7 @@
     </section>
     <section class="sec song"><h2><b>III.</b> Sing</h2>
       <p class="src">From A Treasury of Psalms and Hymns</p>
-      <p class="t"><span>${esc(w.song.title)}</span><b>No. ${esc(w.song.number)}</b></p>
+      <p class="t">${songBtn(w.song.title, w.song.number)}<b>No. ${esc(w.song.number)}</b></p>
     </section>
     <section class="sec"><h2><b>IV.</b> Pray</h2>
       <dl class="acts">
@@ -61,7 +91,7 @@
     const dg = it.stand ? `<span class="dg${it.song ? " s" : ""}">&dagger;</span>` : "";
     let line;
     if (it.song) {
-      line = `${dg}<span class="sg">${esc(it.song)}</span>${it.number ? `<span class="no">No. ${esc(it.number)}</span>` : ""}`;
+      line = `${dg}${songBtn(it.song, it.number, "sg")}${it.number ? `<span class="no">No. ${esc(it.number)}</span>` : ""}`;
     } else {
       line = `${dg}<span class="lab">${esc(it.label)}</span>${it.ref ? `<span class="ref">${esc(it.ref)}</span>` : ""}`;
       if (it.title) line += `<br><span class="ttl">“${esc(it.title)}”</span>`;
@@ -92,11 +122,23 @@
       ${ann}${about}${pr}`;
   };
 
+  /* ---------- Sermons ---------- */
+  let sermonsLoaded = false;
+  const loadSermons = () => {
+    if (sermonsLoaded) return;
+    const box = $("#spot");
+    if (!navigator.onLine) { box.innerHTML = '<p class="msg">Sermons need an internet connection.</p>'; return; }
+    sermonsLoaded = true;
+    box.innerHTML = '<iframe title="Heritage Presbyterian Church sermons on Spotify" src="https://open.spotify.com/embed/show/6Qp8WWxBXv9WDnNvBvIEVT?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
+  };
+  window.addEventListener("online", () => { if (view === "m") loadSermons(); });
+
   /* ---------- Views ---------- */
   const VIEWS = {
     w: { title: "Family Worship", label: "Week of", hash: "family", render: renderWorship,
          now: i => i === 0 ? "This week’s guide" : "An earlier week", empty: "This week's guide isn't posted yet." },
     s: { title: "Settings" },
+    m: { title: "Sermons" },
     b: { title: "Order of Worship", label: "The Lord’s Day", hash: "bulletin", render: renderBulletin,
          now: i => i === 0 ? "This Lord’s Day" : "An earlier Lord’s Day", empty: "This week's bulletin isn't posted yet." }
   };
@@ -108,11 +150,13 @@
     document.querySelectorAll(".tabs button").forEach(b => {
       if (b.dataset.v === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
-    const isSet = view === "s";
-    $("#settings").hidden = !isSet;
-    guide.hidden = isSet;
-    $("#now").hidden = isSet;
-    if (isSet) { $(".wk").hidden = true; return; }
+    const isPage = view === "s" || view === "m";
+    $("#settings").hidden = view !== "s";
+    $("#sermons").hidden = view !== "m";
+    guide.hidden = isPage;
+    $("#now").hidden = isPage;
+    if (view === "m") loadSermons();
+    if (isPage) { $(".wk").hidden = true; return; }
     $("#navlabel").textContent = V.label;
     $(".wk").hidden = !list.length;
     if (!list.length) { $("#now").textContent = ""; guide.innerHTML = `<p class="msg">${V.empty}</p>`; return; }
@@ -125,14 +169,14 @@
   };
 
   const setHash = () => {
-    if (view === "s") { try { history.replaceState(null, "", "#settings"); } catch (e) {} return; }
+    if (view === "s" || view === "m") { try { history.replaceState(null, "", view === "s" ? "#settings" : "#sermons"); } catch (e) {} return; }
     const list = DATA[view], i = idx[view];
     const h = i === 0 || !list[i] ? VIEWS[view].hash : list[i].id;
     try { history.replaceState(null, "", "#" + h); } catch (e) {}
   };
 
   const go = (i, push) => {
-    if (view === "s" || i < 0 || i >= DATA[view].length) return;
+    if (view === "s" || view === "m" || i < 0 || i >= DATA[view].length) return;
     idx[view] = i; shown = {};
     guide.classList.add("fade");
     setTimeout(() => { paint(); guide.classList.remove("fade"); }, 120);
@@ -155,6 +199,7 @@
     else if (h === "bulletin") { view = "b"; idx.b = 0; }
     else if (h === "family") { view = "w"; idx.w = 0; }
     else if (h === "settings") { view = "s"; }
+    else if (h === "sermons") { view = "m"; }
     else { view = DATA.b.length ? "b" : "w"; }
   };
 
@@ -166,6 +211,7 @@
   guide.addEventListener("click", e => {
     const t = e.target.closest("button");
     if (!t) return;
+    if (t.dataset.no) { openSheet(t.dataset.no, t.dataset.title || ""); return; }
     if (t.id === "drill") {
       drill = !drill; shown = {}; store.set("hfw-drill", drill ? "1" : "0"); paint(); $("#drill").focus();
     } else if (t.dataset.k) {
@@ -275,7 +321,8 @@
   };
 
   (async () => {
-    const [w, b] = await Promise.allSettled([getJSON("weeks.json"), getJSON("bulletins.json")]);
+    const [w, b, sg] = await Promise.allSettled([getJSON("weeks.json"), getJSON("bulletins.json"), getJSON("songs.json")]);
+    DATA.songs = sg.status === "fulfilled" && sg.value && typeof sg.value === "object" ? sg.value : {};
     DATA.w = w.status === "fulfilled" && Array.isArray(w.value) ? w.value : [];
     DATA.b = b.status === "fulfilled" && Array.isArray(b.value) ? b.value : [];
     if (!DATA.w.length && !DATA.b.length) {
