@@ -13,7 +13,7 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 2
 
@@ -51,7 +51,11 @@ jobs:
             url: $site
           }')
 
+          # Strip stray spaces or line breaks from the pasted key. Older OneSignal keys use "Basic".
+          KEY=$(printf '%s' "$REST_KEY" | tr -d '[:space:]')
+          case "$KEY" in os_v2_*) SCHEME="Key" ;; *) SCHEME="Basic" ;; esac
+
           curl -sS --fail-with-body -X POST https://api.onesignal.com/notifications \
             -H "Content-Type: application/json" \
-            -H "Authorization: Key $REST_KEY" \
+            -H "Authorization: $SCHEME $KEY" \
             -d "$BODY"
