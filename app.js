@@ -96,17 +96,24 @@
   const VIEWS = {
     w: { title: "Family Worship", label: "Week of", hash: "family", render: renderWorship,
          now: i => i === 0 ? "This week’s guide" : "An earlier week", empty: "This week's guide isn't posted yet." },
+    s: { title: "Settings" },
     b: { title: "Order of Worship", label: "The Lord’s Day", hash: "bulletin", render: renderBulletin,
          now: i => i === 0 ? "This Lord’s Day" : "An earlier Lord’s Day", empty: "This week's bulletin isn't posted yet." }
   };
 
   const paint = () => {
-    const V = VIEWS[view], list = DATA[view], i = idx[view];
+    const V = VIEWS[view], list = DATA[view] || [], i = idx[view] || 0;
     $("#title").textContent = V.title;
-    $("#navlabel").textContent = V.label;
+    document.body.dataset.view = view;
     document.querySelectorAll(".tabs button").forEach(b => {
       if (b.dataset.v === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
+    const isSet = view === "s";
+    $("#settings").hidden = !isSet;
+    guide.hidden = isSet;
+    $("#now").hidden = isSet;
+    if (isSet) { $(".wk").hidden = true; return; }
+    $("#navlabel").textContent = V.label;
     $(".wk").hidden = !list.length;
     if (!list.length) { $("#now").textContent = ""; guide.innerHTML = `<p class="msg">${V.empty}</p>`; return; }
     sel.innerHTML = list.map((x, n) => `<option value="${n}">${esc(x.date)}</option>`).join("");
@@ -118,13 +125,14 @@
   };
 
   const setHash = () => {
+    if (view === "s") { try { history.replaceState(null, "", "#settings"); } catch (e) {} return; }
     const list = DATA[view], i = idx[view];
     const h = i === 0 || !list[i] ? VIEWS[view].hash : list[i].id;
     try { history.replaceState(null, "", "#" + h); } catch (e) {}
   };
 
   const go = (i, push) => {
-    if (i < 0 || i >= DATA[view].length) return;
+    if (view === "s" || i < 0 || i >= DATA[view].length) return;
     idx[view] = i; shown = {};
     guide.classList.add("fade");
     setTimeout(() => { paint(); guide.classList.remove("fade"); }, 120);
@@ -146,6 +154,7 @@
     else if (/^b\d{8}$/.test(h)) { view = "b"; idx.b = find("b", h); }
     else if (h === "bulletin") { view = "b"; idx.b = 0; }
     else if (h === "family") { view = "w"; idx.w = 0; }
+    else if (h === "settings") { view = "s"; }
     else { view = DATA.b.length ? "b" : "w"; }
   };
 
@@ -214,9 +223,9 @@
     if (!OS) return;
     const on = !!OS.User.PushSubscription.optedIn;
     const blocked = typeof Notification !== "undefined" && Notification.permission === "denied";
-    $("#rem").hidden = false;
-    $("#rem-text").textContent = blocked ? "Reminders are blocked in this phone's settings." : (on ? "Weekly reminders are on." : "Weekly reminders are off.");
+    $("#rem-text").textContent = blocked ? "Blocked in this phone's settings." : (on ? "On. Your phone is notified when each week's guide is posted." : "Off.");
     $("#rem-btn").hidden = blocked;
+    $("#rem-btn").className = on ? "btn ghost" : "btn";
     $("#rem-btn").textContent = on ? "Turn off" : "Turn on";
     $("#ask").hidden = on || blocked || !!store.get("hfw-ask-later");
   };
@@ -278,7 +287,10 @@
     try {
       const cfg = await getJSON("config.json");
       if (pushPossible(cfg.oneSignalAppId)) startPush(cfg.oneSignalAppId);
-    } catch (e) {}
+      else $("#rem-text").textContent = isIOS && !standalone
+        ? "Add Heritage PCA to your Home Screen, then open it from there to turn on reminders."
+        : "This browser can't show reminders.";
+    } catch (e) { $("#rem-text").textContent = "Reminders are unavailable offline."; }
   })();
 
   if ("serviceWorker" in navigator) {
