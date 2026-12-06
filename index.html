@@ -100,9 +100,6 @@ select:focus,select:focus-visible{outline:none}
 .foot .svc{margin:0;font-size:21px;font-weight:700}
 .foot .addr{margin:2px 0 0;font-size:19px}
 .foot a{color:var(--ol);text-decoration-color:var(--gold);text-underline-offset:3px}
-.foot .give{margin:18px 0 0}
-.foot .give .btn{min-width:150px;justify-content:center}
-.foot .give-note{margin:8px auto 0;max-width:24em;font-size:16px;font-style:italic;color:var(--gray)}
 .foot img{height:30px;width:auto;margin:22px 0 4px}
 .foot .sdg{margin:0;font-weight:700;color:var(--ol);font-size:16px;letter-spacing:.12em}
 
@@ -114,7 +111,7 @@ select:focus,select:focus-visible{outline:none}
 .srow h3{margin:0;font-size:22px;line-height:1.2;color:var(--ol)}
 .srow p{margin:3px 0 0;font-size:18px;color:var(--gray)}
 .srow>div:first-child{flex:1 1 14em}
-body[data-view=s] #ask,body[data-view=m] #ask{display:none!important}
+body[data-view=s] #ask,body[data-view=m] #ask,body[data-view=g] #ask{display:none!important}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .seg button{min-height:40px;min-width:64px;padding:4px 14px;border:0;background:transparent;color:var(--ol);font-weight:700;font-size:17px;cursor:pointer}
 .seg button+button{border-left:1px solid var(--line)}
@@ -141,6 +138,17 @@ body[data-view=s] #ask,body[data-view=m] #ask{display:none!important}
 .cred{margin:4px 0 0;font-size:15px;font-style:italic;color:var(--gray)}
 .nowords{margin:0;font-size:19px}
 
+/* Give */
+.givepg{margin:20px 0 0}
+.givepg h3{margin:0;padding-bottom:6px;border-bottom:2px solid var(--rule);font-size:24px;line-height:1.15;color:var(--ink)}
+.givepg h3+p,.givepg h3+ol{margin-top:12px}
+.givepg p{margin:0 0 10px;font-size:19px}
+.givepg ol{margin:0 0 14px;padding-left:1.4em;font-size:19px}
+.givepg ol li{margin:0 0 6px}
+.givepg .sec2{margin:28px 0 0}
+.givepg .row{display:flex;justify-content:center;margin:18px 0 0}
+.givepg .row .btn{min-width:180px;justify-content:center}
+
 /* Sermons */
 .sermons{margin:20px 0 0}
 .sermons .lead{margin:0 0 14px;font-size:19px;text-align:center;color:var(--gray);font-style:italic}
@@ -152,8 +160,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
 /* Tab bar */
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:2px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs button{min-height:62px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:14px;white-space:nowrap;font-weight:700;color:var(--gray);cursor:pointer}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:2px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{min-height:64px;padding:4px 2px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;line-height:1.05;text-align:center;font-weight:700;color:var(--gray);cursor:pointer}
 .tabs svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .tabs button[aria-current=page]{color:var(--ol)}
 
@@ -227,6 +235,24 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
   <div class="row"><a class="btn" href="https://open.spotify.com/show/6Qp8WWxBXv9WDnNvBvIEVT" target="_blank" rel="noopener">Open in Spotify</a></div>
 </section>
 
+<section class="givepg" id="give" hidden>
+  <div>
+    <h3>Online</h3>
+    <p>You may give online and set up recurring giving through Westminster Presbyterian Church.</p>
+    <ol>
+      <li>Tap <b>Give Online</b>.</li>
+      <li>Change Tithes/Offerings to <b>Heritage PCA</b>.</li>
+      <li>Complete your gift. Recurring giving is set up on the same form.</li>
+    </ol>
+    <div class="row"><a class="btn" href="https://onrealm.org/wpchsv/-/form/give" target="_blank" rel="noopener">Give Online</a></div>
+  </div>
+  <div class="sec2">
+    <h3>In Person</h3>
+    <p>There is a wooden offering box on the entry table for gifts to support our work.</p>
+    <p>Checks must be made out to Westminster Presbyterian Church in order to be tax deductible.</p>
+  </div>
+</section>
+
 <section class="settings" id="settings" hidden>
   <div class="srow">
     <div>
@@ -252,8 +278,6 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
   <p class="svc">The Lord's Day Service of Worship</p>
   <p class="addr">Sundays at 5:00 PM</p>
   <p class="addr"><a href="https://maps.google.com/?q=155+Teague+Rd,+Brownsboro,+AL+35741" target="_blank" rel="noopener">155 Teague Rd, Brownsboro, AL 35741</a></p>
-  <p class="give"><a class="btn" href="https://onrealm.org/wpchsv/-/form/give" target="_blank" rel="noopener">Give</a></p>
-  <p class="give-note">Through Westminster Presbyterian Church. Change Tithes/Offerings to Heritage PCA.</p>
   <img class="lg-l" src="olive.png" alt=""><img class="lg-d" src="cream.png" alt="">
   <p class="sdg">SOLI DEO GLORIA</p>
 </footer>
@@ -272,6 +296,10 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
     <span>Sermons</span>
   </button>
+  <button type="button" data-v="g">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5h16v9.5H4z"/><path d="M3 10.5h18"/><path d="M9.5 14h5"/><circle cx="12" cy="6" r="2.5"/></svg>
+    <span>Give</span>
+  </button>
   <button type="button" data-v="s">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     <span>Settings</span>
@@ -287,6 +315,6 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
     <div class="sheet-body" id="sheet-body"></div>
   </div>
 </div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

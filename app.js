@@ -139,6 +139,7 @@
          now: i => i === 0 ? "This week’s guide" : "An earlier week", empty: "This week's guide isn't posted yet." },
     s: { title: "Settings" },
     m: { title: "Sermons" },
+    g: { title: "Give" },
     b: { title: "Order of Worship", label: "The Lord’s Day", hash: "bulletin", render: renderBulletin,
          now: i => i === 0 ? "This Lord’s Day" : "An earlier Lord’s Day", empty: "This week's bulletin isn't posted yet." }
   };
@@ -150,8 +151,9 @@
     document.querySelectorAll(".tabs button").forEach(b => {
       if (b.dataset.v === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
-    const isPage = view === "s" || view === "m";
+    const isPage = view === "s" || view === "m" || view === "g";
     $("#settings").hidden = view !== "s";
+    $("#give").hidden = view !== "g";
     $("#sermons").hidden = view !== "m";
     guide.hidden = isPage;
     $("#now").hidden = isPage;
@@ -169,14 +171,15 @@
   };
 
   const setHash = () => {
-    if (view === "s" || view === "m") { try { history.replaceState(null, "", view === "s" ? "#settings" : "#sermons"); } catch (e) {} return; }
+    const PAGES = { s: "settings", m: "sermons", g: "give" };
+    if (PAGES[view]) { try { history.replaceState(null, "", "#" + PAGES[view]); } catch (e) {} return; }
     const list = DATA[view], i = idx[view];
     const h = i === 0 || !list[i] ? VIEWS[view].hash : list[i].id;
     try { history.replaceState(null, "", "#" + h); } catch (e) {}
   };
 
   const go = (i, push) => {
-    if (view === "s" || view === "m" || i < 0 || i >= DATA[view].length) return;
+    if (view === "s" || view === "m" || view === "g" || i < 0 || i >= DATA[view].length) return;
     idx[view] = i; shown = {};
     guide.classList.add("fade");
     setTimeout(() => { paint(); guide.classList.remove("fade"); }, 120);
@@ -200,6 +203,7 @@
     else if (h === "family") { view = "w"; idx.w = 0; }
     else if (h === "settings") { view = "s"; }
     else if (h === "sermons") { view = "m"; }
+    else if (h === "give") { view = "g"; }
     else { view = DATA.b.length ? "b" : "w"; }
   };
 
