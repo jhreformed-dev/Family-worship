@@ -1,15 +1,4 @@
 {
-  "497": {
-    "title": "Praise to the Lord, the Almighty",
-    "credit": "Joachim Neander, 1679. Tr. Catherine Winkworth, 1863.",
-    "source": "Winkworth, The Chorale Book for England (1863)",
-    "verses": [
-      "Praise to the Lord! the Almighty, the King of creation!\nO my soul, praise Him, for He is thy health and salvation!\nAll ye who hear,\nNow to His temple draw near,\nJoin me in glad adoration!",
-      "Praise to the Lord! who o'er all things so wondrously reigneth,\nShelters thee under His wings, yea so gently sustaineth;\nHast thou not seen\nHow thy desires have been\nGranted in what He ordaineth?",
-      "Praise to the Lord! who doth prosper thy work and defend thee,\nSurely His goodness and mercy here daily attend thee;\nPonder anew\nWhat the Almighty can do,\nIf with His love He befriend thee!",
-      "Praise to the Lord! Oh let all that is in me adore Him!\nAll that hath life and breath, come now with praises before Him!\nLet the Amen\nSound from His people again,\nGladly for aye we adore Him!"
-    ]
-  },
   "304": {
     "title": "Psalm 100 (All People That on Earth Do Dwell)",
     "credit": "William Kethe, 1561. Scottish Psalter, 1650.",
@@ -33,6 +22,17 @@
       "Thou shalt see God's kingdom prosper\nAll thy days, till life shall cease.\nThou shalt see thy children's children;\nOn Thy people, Lord, be peace."
     ]
   },
+  "497": {
+    "title": "Praise to the Lord, the Almighty",
+    "credit": "Joachim Neander, 1679. Tr. Catherine Winkworth, 1863.",
+    "source": "Winkworth, The Chorale Book for England (1863)",
+    "verses": [
+      "Praise to the Lord! the Almighty, the King of creation!\nO my soul, praise Him, for He is thy health and salvation!\nAll ye who hear,\nNow to His temple draw near,\nJoin me in glad adoration!",
+      "Praise to the Lord! who o'er all things so wondrously reigneth,\nShelters thee under His wings, yea so gently sustaineth;\nHast thou not seen\nHow thy desires have been\nGranted in what He ordaineth?",
+      "Praise to the Lord! who doth prosper thy work and defend thee,\nSurely His goodness and mercy here daily attend thee;\nPonder anew\nWhat the Almighty can do,\nIf with His love He befriend thee!",
+      "Praise to the Lord! Oh let all that is in me adore Him!\nAll that hath life and breath, come now with praises before Him!\nLet the Amen\nSound from His people again,\nGladly for aye we adore Him!"
+    ]
+  },
   "536": {
     "title": "Come, Thou Almighty King",
     "credit": "Anonymous, about 1757.",
@@ -42,6 +42,17 @@
       "Come, Thou incarnate Word,\nGird on Thy mighty sword,\nOur prayer attend;\nCome, and Thy people bless,\nAnd give Thy word success;\nSpirit of holiness,\nOn us descend.",
       "Come, holy Comforter,\nThy sacred witness bear\nIn this glad hour;\nThou, who almighty art,\nNow rule in every heart,\nAnd ne'er from us depart,\nSpirit of power.",
       "To Thee, great One in Three,\nThe highest praises be\nHence evermore;\nThy sovereign majesty\nMay we in glory see,\nAnd to eternity\nLove and adore."
+    ]
+  },
+  "553": {
+    "title": "Joyful, Joyful, We Adore Thee",
+    "credit": "Henry van Dyke (1852–1933).",
+    "source": "A Treasury of Psalms and Hymns, No. 553",
+    "verses": [
+      "Joyful, joyful, we adore Thee,\nGod of glory, Lord of love;\nHearts unfold like flow'rs before Thee,\nOp'ning to the sun above.\nMelt the clouds of sin and sadness;\nDrive the dark of doubt away;\nGiver of immortal gladness,\nFill us with the light of day!",
+      "All Thy works with joy surround Thee,\nEarth and heav'n reflect Thy rays,\nStars and angels sing around Thee,\nCenter of unbroken praise.\nField and forest, vale and mountain,\nFlow'ry meadow, flashing sea,\nChanting bird and flowing fountain\nCall us to rejoice in Thee.",
+      "Thou art giving and forgiving,\nEver blessing, ever blest,\nWellspring of the joy of living,\nOcean-depth of happy rest!\nThou our Father, Christ our Brother—\nAll who live in love are Thine;\nTeach us how to love each other,\nLift us to the joy divine.",
+      "Mortals join the mighty chorus\nWhich the morning stars began;\nFather love is reigning o'er us,\nBrother love binds man to man.\nEver singing, march we onward,\nVictors in the midst of strife;\nJoyful music leads us sunward\nIn the triumph song of life."
     ]
   },
   "645": {
