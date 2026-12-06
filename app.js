@@ -10,7 +10,7 @@
   };
 
   const sel = $("#week"), guide = $("#guide");
-  const DATA = { w: [], b: [], songs: {} };
+  const DATA = { w: [], b: [], songs: {}, ev: { weekly: [], events: [] } };
   const idx = { w: 0, b: 0 };
   let view = "w", drill = store.get("hfw-drill") === "1", shown = {};
 
@@ -188,6 +188,24 @@
   };
   window.addEventListener("online", () => { if (view === "m") loadSermons(); });
 
+  /* ---------- Events ---------- */
+  const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const renderEvents = () => {
+    const { weekly = [], events = [] } = DATA.ev;
+    $("#ev-weekly").innerHTML = weekly.map(x => `<div class="wkly"><h4>${esc(x.title)}</h4>${x.when ? `<p class="tm">${esc(x.when)}</p>` : ""}${x.note ? `<p class="nt">${esc(x.note)}</p>` : ""}</div>`).join("");
+    const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const up = events.map(x => {
+      const [y, m, d] = String(x.date).split("-").map(Number);
+      return Object.assign({}, x, { dt: new Date(y, m - 1, d) });
+    }).filter(x => !isNaN(x.dt) && x.dt >= today).sort((a, b) => a.dt - b.dt);
+    $("#ev-list").innerHTML = up.length ? up.map(x => `
+      <div class="ev">
+        <div class="d"><span class="dw">${DOW[x.dt.getDay()]}</span><span class="dn">${x.dt.getDate()}</span><span class="dm">${MON[x.dt.getMonth()]}</span></div>
+        <div><h4>${esc(x.title)}</h4>${x.time ? `<p class="tm">${esc(x.time)}</p>` : ""}${x.note ? `<p class="nt">${esc(x.note)}</p>` : ""}</div>
+      </div>`).join("") : `<p class="none">Nothing else is on the calendar yet.</p>`;
+  };
+
   /* ---------- Views ---------- */
   const VIEWS = {
     w: { title: "Family Worship", label: "Week of", hash: "family", render: renderWorship,
@@ -195,6 +213,7 @@
     s: { title: "Settings" },
     m: { title: "Sermons" },
     g: { title: "Give" },
+    e: { title: "Upcoming Events" },
     b: { title: "Order of Worship", label: "The Lord’s Day", hash: "bulletin", render: renderBulletin,
          now: i => i === 0 ? "This Lord’s Day" : "An earlier Lord’s Day", empty: "This week's bulletin isn't posted yet." }
   };
@@ -206,7 +225,9 @@
     document.querySelectorAll(".tabs button").forEach(b => {
       if (b.dataset.v === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
-    const isPage = view === "s" || view === "m" || view === "g";
+    const isPage = view === "s" || view === "m" || view === "g" || view === "e";
+    $("#events").hidden = view !== "e";
+    if (view === "e") renderEvents();
     $("#settings").hidden = view !== "s";
     $("#give").hidden = view !== "g";
     $("#sermons").hidden = view !== "m";
@@ -226,7 +247,7 @@
   };
 
   const setHash = () => {
-    const PAGES = { s: "settings", m: "sermons", g: "give" };
+    const PAGES = { s: "settings", m: "sermons", g: "give", e: "events" };
     if (PAGES[view]) { try { history.replaceState(null, "", "#" + PAGES[view]); } catch (e) {} return; }
     const list = DATA[view], i = idx[view];
     const h = i === 0 || !list[i] ? VIEWS[view].hash : list[i].id;
@@ -234,7 +255,7 @@
   };
 
   const go = (i, push) => {
-    if (view === "s" || view === "m" || view === "g" || i < 0 || i >= DATA[view].length) return;
+    if (VIEWS[view].label === undefined || i < 0 || i >= DATA[view].length) return;
     idx[view] = i; shown = {};
     guide.classList.add("fade");
     setTimeout(() => { paint(); guide.classList.remove("fade"); }, 120);
@@ -259,6 +280,7 @@
     else if (h === "settings") { view = "s"; }
     else if (h === "sermons") { view = "m"; }
     else if (h === "give") { view = "g"; }
+    else if (h === "events") { view = "e"; }
     else { view = DATA.b.length ? "b" : "w"; }
   };
 
@@ -266,6 +288,7 @@
   $("#next").addEventListener("click", () => go(idx[view] - 1, true));
   sel.addEventListener("change", () => go(Number(sel.value), true));
   document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => switchTo(b.dataset.v, true)));
+  $("#gear").addEventListener("click", () => switchTo("s", true));
   window.addEventListener("hashchange", () => { route(); paint(); });
   guide.addEventListener("click", e => {
     const t = e.target.closest("button");
@@ -381,7 +404,8 @@
   };
 
   (async () => {
-    const [w, b, sg] = await Promise.allSettled([getJSON("weeks.json"), getJSON("bulletins.json"), getJSON("songs.json")]);
+    const [w, b, sg, ev] = await Promise.allSettled([getJSON("weeks.json"), getJSON("bulletins.json"), getJSON("songs.json"), getJSON("events.json")]);
+    if (ev.status === "fulfilled" && ev.value) DATA.ev = ev.value;
     DATA.songs = sg.status === "fulfilled" && sg.value && typeof sg.value === "object" ? sg.value : {};
     DATA.w = w.status === "fulfilled" && Array.isArray(w.value) ? w.value : [];
     DATA.b = b.status === "fulfilled" && Array.isArray(b.value) ? b.value : [];
