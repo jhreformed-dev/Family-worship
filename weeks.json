@@ -1,256 +1,288 @@
 [
-  {
-    "id": "w20261129",
-    "date": "November 29, 2026",
-    "read": "Genesis 3:1–7 and 1 Corinthians 4",
-    "questions": [
-      "Where was Adam while the serpent spoke to Eve, and what should he have done?",
-      "What do you have that you did not receive, and how should that answer kill our pride?",
-      "Why does Paul call himself a father to the Corinthians and not just a teacher?"
-    ],
-    "cfyc": {
-      "number": 8,
-      "question": "What are they?",
-      "answer": "The Father, the Son, and the Holy Ghost."
-    },
-    "wsc": {
-      "number": 14,
-      "question": "What is sin?",
-      "answer": "Sin is any want of conformity unto, or transgression of, the law of God."
-    },
-    "song": {
-      "title": "Joyful, Joyful, We Adore Thee",
-      "number": "553"
-    },
-    "prayer": {
-      "adoration": "Praise God for sending Christ to die and be resurrected for our salvation.",
-      "confession": "Confess our sins of pride and selfishness.",
-      "thanksgiving": "Thank God for the gift of children and family.",
-      "supplication": [
-        "Pray for God to bless those who are ill and hurting."
-      ]
-    }
+ {
+  "id": "w20261206",
+  "date": "December 6, 2026",
+  "read": "Genesis 3:8–13 and 1 Corinthians 5",
+  "questions": [
+   "Why did Adam and Eve hide from the God they used to walk with?",
+   "How can a little leaven ruin the whole lump of dough?",
+   "Why does Paul call Christ our Passover lamb in a chapter about church discipline?"
+  ],
+  "cfyc": {
+   "number": 9,
+   "question": "What is God?",
+   "answer": "God is a Spirit, and has not a body like men."
   },
-  {
-    "id": "w20261115",
-    "date": "November 15, 2026",
-    "read": "Genesis 2:18–25 and 1 Corinthians 3",
-    "questions": [
-      "Why does God say it is not good for the man to be alone when everything else he made was good?",
-      "Why is Jesus Christ the only foundation a church can be built on?",
-      "What does it mean that you are God’s temple and his Spirit dwells in you?"
-    ],
-    "cfyc": {
-      "number": 7,
-      "question": "In how many persons does this one God exist?",
-      "answer": "In three persons."
-    },
-    "wsc": {
-      "number": 13,
-      "question": "Did our first parents continue in the estate wherein they were created?",
-      "answer": "Our first parents, being left to the freedom of their own will, fell from the estate wherein they were created, by sinning against God."
-    },
-    "song": {
-      "title": "Come Thou Fount",
-      "number": "681"
-    },
-    "prayer": {
-      "adoration": "Praise God for His faithfulness to His promises.",
-      "confession": "Confess our sins of anger and bitterness.",
-      "thanksgiving": "Thank God for His Word and the preaching of His Word.",
-      "supplication": [
-        "Pray for God to help us to do good work for the fame of His name."
-      ]
-    }
+  "wsc": {
+   "number": 15,
+   "question": "What was the sin whereby our first parents fell from the estate wherein they were created?",
+   "answer": "The sin whereby our first parents fell from the estate wherein they were created, was their eating the forbidden fruit."
   },
-  {
-    "id": "w20261109",
-    "date": "November 9, 2026",
-    "read": "Genesis 2:4–17 and 1 Corinthians 2",
-    "questions": [
-      "How does the tree of life in Eden point forward to what Christ gives us?",
-      "Why would God want our faith to rest on his power and not on clever words?",
-      "How should this chapter shape the way we pray for friends and neighbors who don’t believe?"
-    ],
-    "cfyc": {
-      "number": 6,
-      "question": "Are there more gods than one?",
-      "answer": "There is only one God."
-    },
-    "wsc": {
-      "number": 12,
-      "question": "What special act of providence did God exercise toward man in the estate wherein he was created?",
-      "answer": "When God had created man, he entered into a covenant of life with him, upon condition of perfect obedience; forbidding him to eat of the tree of the knowledge of good and evil, upon the pain of death."
-    },
-    "song": {
-      "title": "Psalm 100 (All People That on Earth Do Dwell)",
-      "number": "304"
-    },
-    "prayer": {
-      "adoration": "Praise God for His faithfulness to His promises.",
-      "confession": "Confess our sins of thinking lightly of God.",
-      "thanksgiving": "Thank God for cold weather and providing good food.",
-      "supplication": [
-        "Pray for God to give us opportunities to preach the gospel to friends and neighbors who don’t believe."
-      ]
-    }
+  "song": {
+   "title": "Psalm 92 (It's Good to Thank the Lord)",
+   "number": "282"
   },
-  {
-    "id": "w20261026",
-    "date": "October 26, 2026",
-    "read": "Genesis 1:26–2:3 and 1 Corinthians 1:18–31",
-    "questions": [],
-    "cfyc": {
-      "number": 5,
-      "question": "Why ought you to glorify God?",
-      "answer": "Because he made me and takes care of me."
-    },
-    "wsc": {
-      "number": 11,
-      "question": "What are God’s works of providence?",
-      "answer": "God’s works of providence are, his most holy, wise, and powerful preserving and governing all his creatures, and all their actions."
-    },
-    "song": {
-      "title": "How Firm a Foundation",
-      "number": "645"
-    },
-    "prayer": {
-      "adoration": "Praise God for His wisdom and strength.",
-      "confession": "Confess our sins of pride and foolishness.",
-      "thanksgiving": "Thank God for His gift of our nation.",
-      "supplication": [
-        "Pray for God to be with those who are struggling with fears."
-      ]
-    }
-  },
-  {
-    "id": "w20261019",
-    "date": "October 19, 2026",
-    "read": "Genesis 1:14–25 and 1 Corinthians 1:10–17",
-    "questions": [
-      "Since God set the sun, moon, and stars to mark our days and years, how should we use the time he gives us?",
-      "How should God’s making every creature after its kind and calling it good shape the way we treat his creation and the bodies he has given us?",
-      "What do we quarrel about in our home, and how can the gospel bring us peace?"
-    ],
-    "cfyc": {
-      "number": 4,
-      "question": "How can you glorify God?",
-      "answer": "By loving him and doing what he commands."
-    },
-    "wsc": {
-      "number": 10,
-      "question": "How did God create man?",
-      "answer": "God created man male and female, after his own image, in knowledge, righteousness, and holiness, with dominion over the creatures."
-    },
-    "song": {
-      "title": "Psalm 128 (Blest the Man That Fears Jehovah)",
-      "number": "410"
-    },
-    "prayer": {
-      "adoration": "Praise God for His unity and peace.",
-      "confession": "Confess our sins of division and quarreling.",
-      "thanksgiving": "Thank God for His gift of our friends and family.",
-      "supplication": [
-        "Pray for God to be with those who are sick."
-      ]
-    }
-  },
-  {
-    "id": "w20261012",
-    "date": "October 12, 2026",
-    "read": "Genesis 1:1–13 and 1 Corinthians 1:1–9",
-    "questions": [
-      "What does it tell us about the words God speaks to us in Scripture that, in Genesis 1, he speaks and it is so?",
-      "How is God’s filling an empty, formless world with light and life like his calling sinners into fellowship with his Son?",
-      "What does God’s promise to keep the Corinthians guiltless to the end rest on, and why does that matter on the days we fail?"
-    ],
-    "cfyc": {
-      "number": 3,
-      "question": "Why did God make you and all things?",
-      "answer": "For his own glory."
-    },
-    "wsc": {
-      "number": 9,
-      "question": "What is the work of creation?",
-      "answer": "The work of creation is, God’s making all things of nothing, by the word of his power, in the space of six days, and all very good."
-    },
-    "song": {
-      "title": "Come, Thou Almighty King",
-      "number": "536"
-    },
-    "prayer": {
-      "adoration": "Praise God for His mercy and faithfulness.",
-      "confession": "Confess our sins of ungratefulness and bitterness.",
-      "thanksgiving": "Thank God for His faithfulness to His church.",
-      "supplication": [
-        "Pray for God to bless our new sermon series and for God to enrich us in all knowledge."
-      ]
-    }
-  },
-  {
-    "id": "w20260831",
-    "date": "August 31, 2026",
-    "read": "Genesis 2",
-    "questions": [
-      "What does God’s command to work before creating Eve tell us about how a man is to build a household?",
-      "Why was it not good for Adam to be alone?",
-      "Why did God make Eve out of Adam’s rib instead of from the ground, and what does that mean for how a husband and wife are to regard one another?"
-    ],
-    "cfyc": {
-      "number": 2,
-      "question": "What else did God make?",
-      "answer": "God made all things."
-    },
-    "wsc": {
-      "number": 8,
-      "question": "How doth God execute his decrees?",
-      "answer": "God executeth his decrees in the works of creation and providence."
-    },
-    "song": {
-      "title": "Psalm 128 (Blest the Man That Fears Jehovah)",
-      "number": "410"
-    },
-    "prayer": {
-      "adoration": "Praise God for His sovereignty and faithfulness.",
-      "confession": "Confess our sins against our fathers, mothers, siblings, and children.",
-      "thanksgiving": "Thank God for the family we have.",
-      "supplication": [
-        "Pray for God to establish Heritage and bless our families.",
-        "Pray for a particular person you know struggling with illness or disease."
-      ]
-    }
-  },
-  {
-    "id": "w20260824",
-    "date": "August 24, 2026",
-    "read": "Genesis 1",
-    "questions": [
-      "What does God’s work of creation tell us about His power?",
-      "What is one part of creation that you’re thankful for this week?",
-      "What does it mean that you are made in the image of God?"
-    ],
-    "cfyc": {
-      "number": 1,
-      "question": "Who made you?",
-      "answer": "God."
-    },
-    "wsc": {
-      "number": 1,
-      "question": "What is the chief end of man?",
-      "answer": "Man’s chief end is to glorify God, and to enjoy him for ever."
-    },
-    "song": {
-      "title": "Praise to the Lord, the Almighty",
-      "number": "497"
-    },
-    "prayer": {
-      "adoration": "Praise God for His wisdom, power, and love.",
-      "confession": "Confess our lack of charity toward others.",
-      "thanksgiving": "Thank God for the final days of summer.",
-      "supplication": [
-        "Pray for God to establish Heritage and bless our families.",
-        "Name one person who doesn’t know Christ, and pray for them by name to come to repentance and faith."
-      ]
-    }
+  "prayer": {
+   "adoration": "Praise God for sending the Holy Spirit to guide and comfort us.",
+   "confession": "Confess our sins of bitterness and joylessness.",
+   "thanksgiving": "Thank God for the gift of food and fellowship.",
+   "supplication": [
+    "Pray for God to give us godly leaders in the home, church, and state."
+   ]
   }
+ },
+ {
+  "id": "w20261129",
+  "date": "November 29, 2026",
+  "read": "Genesis 3:1–7 and 1 Corinthians 4",
+  "questions": [
+   "Where was Adam while the serpent spoke to Eve, and what should he have done?",
+   "What do you have that you did not receive, and how should that answer kill our pride?",
+   "Why does Paul call himself a father to the Corinthians and not just a teacher?"
+  ],
+  "cfyc": {
+   "number": 8,
+   "question": "What are they?",
+   "answer": "The Father, the Son, and the Holy Ghost."
+  },
+  "wsc": {
+   "number": 14,
+   "question": "What is sin?",
+   "answer": "Sin is any want of conformity unto, or transgression of, the law of God."
+  },
+  "song": {
+   "title": "Joyful, Joyful, We Adore Thee",
+   "number": "553"
+  },
+  "prayer": {
+   "adoration": "Praise God for sending Christ to die and be resurrected for our salvation.",
+   "confession": "Confess our sins of pride and selfishness.",
+   "thanksgiving": "Thank God for the gift of children and family.",
+   "supplication": [
+    "Pray for God to bless those who are ill and hurting."
+   ]
+  }
+ },
+ {
+  "id": "w20261115",
+  "date": "November 15, 2026",
+  "read": "Genesis 2:18–25 and 1 Corinthians 3",
+  "questions": [
+   "Why does God say it is not good for the man to be alone when everything else he made was good?",
+   "Why is Jesus Christ the only foundation a church can be built on?",
+   "What does it mean that you are God’s temple and his Spirit dwells in you?"
+  ],
+  "cfyc": {
+   "number": 7,
+   "question": "In how many persons does this one God exist?",
+   "answer": "In three persons."
+  },
+  "wsc": {
+   "number": 13,
+   "question": "Did our first parents continue in the estate wherein they were created?",
+   "answer": "Our first parents, being left to the freedom of their own will, fell from the estate wherein they were created, by sinning against God."
+  },
+  "song": {
+   "title": "Come Thou Fount",
+   "number": "681"
+  },
+  "prayer": {
+   "adoration": "Praise God for His faithfulness to His promises.",
+   "confession": "Confess our sins of anger and bitterness.",
+   "thanksgiving": "Thank God for His Word and the preaching of His Word.",
+   "supplication": [
+    "Pray for God to help us to do good work for the fame of His name."
+   ]
+  }
+ },
+ {
+  "id": "w20261109",
+  "date": "November 9, 2026",
+  "read": "Genesis 2:4–17 and 1 Corinthians 2",
+  "questions": [
+   "How does the tree of life in Eden point forward to what Christ gives us?",
+   "Why would God want our faith to rest on his power and not on clever words?",
+   "How should this chapter shape the way we pray for friends and neighbors who don’t believe?"
+  ],
+  "cfyc": {
+   "number": 6,
+   "question": "Are there more gods than one?",
+   "answer": "There is only one God."
+  },
+  "wsc": {
+   "number": 12,
+   "question": "What special act of providence did God exercise toward man in the estate wherein he was created?",
+   "answer": "When God had created man, he entered into a covenant of life with him, upon condition of perfect obedience; forbidding him to eat of the tree of the knowledge of good and evil, upon the pain of death."
+  },
+  "song": {
+   "title": "Psalm 100 (All People That on Earth Do Dwell)",
+   "number": "304"
+  },
+  "prayer": {
+   "adoration": "Praise God for His faithfulness to His promises.",
+   "confession": "Confess our sins of thinking lightly of God.",
+   "thanksgiving": "Thank God for cold weather and providing good food.",
+   "supplication": [
+    "Pray for God to give us opportunities to preach the gospel to friends and neighbors who don’t believe."
+   ]
+  }
+ },
+ {
+  "id": "w20261026",
+  "date": "October 26, 2026",
+  "read": "Genesis 1:26–2:3 and 1 Corinthians 1:18–31",
+  "questions": [],
+  "cfyc": {
+   "number": 5,
+   "question": "Why ought you to glorify God?",
+   "answer": "Because he made me and takes care of me."
+  },
+  "wsc": {
+   "number": 11,
+   "question": "What are God’s works of providence?",
+   "answer": "God’s works of providence are, his most holy, wise, and powerful preserving and governing all his creatures, and all their actions."
+  },
+  "song": {
+   "title": "How Firm a Foundation",
+   "number": "645"
+  },
+  "prayer": {
+   "adoration": "Praise God for His wisdom and strength.",
+   "confession": "Confess our sins of pride and foolishness.",
+   "thanksgiving": "Thank God for His gift of our nation.",
+   "supplication": [
+    "Pray for God to be with those who are struggling with fears."
+   ]
+  }
+ },
+ {
+  "id": "w20261019",
+  "date": "October 19, 2026",
+  "read": "Genesis 1:14–25 and 1 Corinthians 1:10–17",
+  "questions": [
+   "Since God set the sun, moon, and stars to mark our days and years, how should we use the time he gives us?",
+   "How should God’s making every creature after its kind and calling it good shape the way we treat his creation and the bodies he has given us?",
+   "What do we quarrel about in our home, and how can the gospel bring us peace?"
+  ],
+  "cfyc": {
+   "number": 4,
+   "question": "How can you glorify God?",
+   "answer": "By loving him and doing what he commands."
+  },
+  "wsc": {
+   "number": 10,
+   "question": "How did God create man?",
+   "answer": "God created man male and female, after his own image, in knowledge, righteousness, and holiness, with dominion over the creatures."
+  },
+  "song": {
+   "title": "Psalm 128 (Blest the Man That Fears Jehovah)",
+   "number": "410"
+  },
+  "prayer": {
+   "adoration": "Praise God for His unity and peace.",
+   "confession": "Confess our sins of division and quarreling.",
+   "thanksgiving": "Thank God for His gift of our friends and family.",
+   "supplication": [
+    "Pray for God to be with those who are sick."
+   ]
+  }
+ },
+ {
+  "id": "w20261012",
+  "date": "October 12, 2026",
+  "read": "Genesis 1:1–13 and 1 Corinthians 1:1–9",
+  "questions": [
+   "What does it tell us about the words God speaks to us in Scripture that, in Genesis 1, he speaks and it is so?",
+   "How is God’s filling an empty, formless world with light and life like his calling sinners into fellowship with his Son?",
+   "What does God’s promise to keep the Corinthians guiltless to the end rest on, and why does that matter on the days we fail?"
+  ],
+  "cfyc": {
+   "number": 3,
+   "question": "Why did God make you and all things?",
+   "answer": "For his own glory."
+  },
+  "wsc": {
+   "number": 9,
+   "question": "What is the work of creation?",
+   "answer": "The work of creation is, God’s making all things of nothing, by the word of his power, in the space of six days, and all very good."
+  },
+  "song": {
+   "title": "Come, Thou Almighty King",
+   "number": "536"
+  },
+  "prayer": {
+   "adoration": "Praise God for His mercy and faithfulness.",
+   "confession": "Confess our sins of ungratefulness and bitterness.",
+   "thanksgiving": "Thank God for His faithfulness to His church.",
+   "supplication": [
+    "Pray for God to bless our new sermon series and for God to enrich us in all knowledge."
+   ]
+  }
+ },
+ {
+  "id": "w20260831",
+  "date": "August 31, 2026",
+  "read": "Genesis 2",
+  "questions": [
+   "What does God’s command to work before creating Eve tell us about how a man is to build a household?",
+   "Why was it not good for Adam to be alone?",
+   "Why did God make Eve out of Adam’s rib instead of from the ground, and what does that mean for how a husband and wife are to regard one another?"
+  ],
+  "cfyc": {
+   "number": 2,
+   "question": "What else did God make?",
+   "answer": "God made all things."
+  },
+  "wsc": {
+   "number": 8,
+   "question": "How doth God execute his decrees?",
+   "answer": "God executeth his decrees in the works of creation and providence."
+  },
+  "song": {
+   "title": "Psalm 128 (Blest the Man That Fears Jehovah)",
+   "number": "410"
+  },
+  "prayer": {
+   "adoration": "Praise God for His sovereignty and faithfulness.",
+   "confession": "Confess our sins against our fathers, mothers, siblings, and children.",
+   "thanksgiving": "Thank God for the family we have.",
+   "supplication": [
+    "Pray for God to establish Heritage and bless our families.",
+    "Pray for a particular person you know struggling with illness or disease."
+   ]
+  }
+ },
+ {
+  "id": "w20260824",
+  "date": "August 24, 2026",
+  "read": "Genesis 1",
+  "questions": [
+   "What does God’s work of creation tell us about His power?",
+   "What is one part of creation that you’re thankful for this week?",
+   "What does it mean that you are made in the image of God?"
+  ],
+  "cfyc": {
+   "number": 1,
+   "question": "Who made you?",
+   "answer": "God."
+  },
+  "wsc": {
+   "number": 1,
+   "question": "What is the chief end of man?",
+   "answer": "Man’s chief end is to glorify God, and to enjoy him for ever."
+  },
+  "song": {
+   "title": "Praise to the Lord, the Almighty",
+   "number": "497"
+  },
+  "prayer": {
+   "adoration": "Praise God for His wisdom, power, and love.",
+   "confession": "Confess our lack of charity toward others.",
+   "thanksgiving": "Thank God for the final days of summer.",
+   "supplication": [
+    "Pray for God to establish Heritage and bless our families.",
+    "Name one person who doesn’t know Christ, and pray for them by name to come to repentance and faith."
+   ]
+  }
+ }
 ]
