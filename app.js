@@ -34,9 +34,12 @@
   };
   const openSheet = (no, title) => {
     const s = DATA.songs[no];
-    showSheet(s ? s.title : title, "No. " + no, s
+    const hymnal = `Sing from <i>A Treasury of Psalms and Hymns</i>, No. ${esc(no)}.`;
+    showSheet(s ? s.title : title, "No. " + no, s && Array.isArray(s.verses) && s.verses.length
       ? `<ol class="vs${s.verses.length === 1 ? " one" : ""}">${s.verses.map(v => `<li>${esc(v)}</li>`).join("")}</ol>${s.credit ? `<p class="cred">${esc(s.credit)}</p>` : ""}`
-      : `<p class="nowords">The words for this one aren't in the app yet. Sing from <i>A Treasury of Psalms and Hymns</i>, No. ${esc(no)}.</p>`);
+      : s && s.copyright
+        ? `<p class="nowords">These words are under copyright, so they can't be posted here. ${hymnal}</p>${s.credit ? `<p class="cred">${esc(s.credit)}</p>` : ""}`
+        : `<p class="nowords">The words for this one aren't in the app yet. ${hymnal}</p>`);
   };
   const closeSheet = () => {
     if (sheet.hidden) return;
